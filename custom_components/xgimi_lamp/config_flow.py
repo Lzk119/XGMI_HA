@@ -124,7 +124,7 @@ class XgimiOptionsFlow(config_entries.OptionsFlow):
             step_id="init",
             data_schema=vol.Schema({
                 vol.Required(CONF_VOICE_FALLBACK,
-                             default=options.get(CONF_VOICE_FALLBACK, True)): bool,
+                             default=options.get(CONF_VOICE_FALLBACK, False)): bool,
                 vol.Required(CONF_VOICE_DELAY,
                              default=options.get(CONF_VOICE_DELAY, 40)):
                     vol.All(vol.Coerce(int), vol.Range(min=5, max=300)),

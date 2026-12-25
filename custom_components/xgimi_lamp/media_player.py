@@ -35,7 +35,7 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
     def __init__(self, coordinator, entry):
         super().__init__(coordinator)
         self._ip = entry.data.get(CONF_IP, "")
-        self._voice_fallback = entry.options.get(CONF_VOICE_FALLBACK, True)
+        self._voice_fallback = entry.options.get(CONF_VOICE_FALLBACK, False)
         self._voice_delay = entry.options.get(CONF_VOICE_DELAY, 40)
         self._mac = entry.data.get(CONF_MAC, "")
         self._attr_unique_id = f"{entry.data['sn']}_projector"
