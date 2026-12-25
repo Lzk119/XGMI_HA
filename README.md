@@ -36,7 +36,7 @@
 
 ### 手动
 
-把 `custom_components/xgimi_lamp` 复制到 HA 配置目录的 `custom_components/`，重启后同上添加。
+把 `custom_components/xgimi_magic_lamp` 复制到 HA 配置目录的 `custom_components/`，重启后同上添加。
 
 ## 配置
 
