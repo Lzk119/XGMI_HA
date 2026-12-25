@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "custom_components/xgimi_lamp/manifest.json"
+      - "custom_components/xgimi_magic_lamp/manifest.json"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Read version
         id: ver
-        run: echo "version=$(python3 -c "import json;print(json.load(open('custom_components/xgimi_lamp/manifest.json'))['version'])")" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(python3 -c "import json;print(json.load(open('custom_components/xgimi_magic_lamp/manifest.json'))['version'])")" >> "$GITHUB_OUTPUT"
       - name: Create release if tag missing
         env:
           GH_TOKEN: ${{ github.token }}
