@@ -3,7 +3,7 @@
   "name": "极米神灯",
   "codeowners": ["@Lzk119"],
   "config_flow": true,
-  "documentation": "https://github.com/Lzk119/XGMI_HA",
+  "documentation": "https://github.com/Lzk119/ha-xgimi-magic-lamp",
   "iot_class": "cloud_polling",
   "version": "1.0.0"
 }

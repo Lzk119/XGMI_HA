@@ -1,8 +1,8 @@
 # 极米神灯 (XGIMI Magic Lamp CP01) for Home Assistant
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![version](https://img.shields.io/github/v/release/Lzk119/XGMI_HA)](https://github.com/Lzk119/XGMI_HA/releases)
-[![license](https://img.shields.io/github/license/Lzk119/XGMI_HA)](LICENSE)
+[![version](https://img.shields.io/github/v/release/Lzk119/ha-xgimi-magic-lamp)](https://github.com/Lzk119/ha-xgimi-magic-lamp/releases)
+[![license](https://img.shields.io/github/license/Lzk119/ha-xgimi-magic-lamp)](LICENSE)
 
 通过极米云端 API + 局域网 TCP 按键协议，**静默控制**极米神灯的灯光与投影仪，并获取**真实状态**。
 
@@ -30,7 +30,7 @@
 
 ### HACS（推荐）
 
-1. HACS → 右上角 `⋮` → **自定义存储库**，填 `https://github.com/Lzk119/XGMI_HA`，类别选 **集成**
+1. HACS → 右上角 `⋮` → **自定义存储库**，填 `https://github.com/Lzk119/ha-xgimi-magic-lamp`，类别选 **集成**
 2. 搜索 **极米神灯** → 下载 → 重启 Home Assistant
 3. 设置 → 设备与服务 → 添加集成 → **极米神灯**
 
@@ -75,7 +75,7 @@
 
 ## 更新日志
 
-见 [CHANGELOG.md](CHANGELOG.md) 与 [Releases](https://github.com/Lzk119/XGMI_HA/releases)。
+见 [CHANGELOG.md](CHANGELOG.md) 与 [Releases](https://github.com/Lzk119/ha-xgimi-magic-lamp/releases)。
 
 ## License
 
