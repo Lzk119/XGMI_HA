@@ -1,1 +1,38 @@
-{"config":{"abort":{"already_configured":"这台神灯已配置","reauth_successful":"重新登录成功"},"error":{"login_failed":"登录失败，验证码可能不对","sms_failed":"短信发送失败"},"step":{"code":{"data":{"code":"短信验证码","ip":"神灯局域网 IP（可选，投影控制用）","mac":"神灯 MAC（可选，网络唤醒用）","sn":"神灯序列号 SN"},"description":"输入短信验证码和神灯信息（SN 在极米 APP 设备信息里）","title":"短信验证"},"reauth_code":{"data":{"code":"短信验证码"},"description":"登录已过期，已发送短信验证码","title":"重新登录"},"user":{"data":{"mobile":"手机号"},"description":"输入极米账号手机号，将发送短信验证码","title":"极米神灯"}}}}
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "XGIMI Magic Lamp",
+        "description": "Enter your XGIMI account mobile number to receive an SMS code",
+        "data": {
+          "mobile": "Mobile number"
+        }
+      },
+      "code": {
+        "title": "SMS verification",
+        "description": "Enter the SMS code and lamp info (SN is in the XGIMI app device info)",
+        "data": {
+          "code": "SMS code",
+          "sn": "Lamp serial number (SN)",
+          "ip": "Lamp LAN IP (optional, for projector control)",
+          "mac": "Lamp MAC (optional, for Wake-on-LAN)"
+        }
+      },
+      "reauth_code": {
+        "title": "Re-login",
+        "description": "Login expired, an SMS code has been sent",
+        "data": {
+          "code": "SMS code"
+        }
+      }
+    },
+    "error": {
+      "sms_failed": "Failed to send SMS",
+      "login_failed": "Login failed, check the code"
+    },
+    "abort": {
+      "reauth_successful": "Re-login successful",
+      "already_configured": "This lamp is already configured"
+    }
+  }
+}

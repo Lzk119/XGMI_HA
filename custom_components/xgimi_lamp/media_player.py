@@ -9,7 +9,7 @@ from homeassistant.components.media_player import (MediaPlayerEntity,
                                                    MediaPlayerState)
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .api import send_lan_key, send_voice_command, send_wol
+from .api import send_lan_key, send_tcp_key, send_voice_command, send_wol
 from .const import CONF_IP, CONF_MAC, DOMAIN
 
 KEY_POWER = 116
@@ -74,7 +74,12 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
     async def async_turn_off(self):
         if not self._ip:
             return
-        await self.hass.async_add_executor_job(send_lan_key, self._ip, KEY_POWER)
+        try:
+            await self.hass.async_add_executor_job(
+                send_tcp_key, self._ip, "power_off_now")
+        except OSError:
+            await self.hass.async_add_executor_job(
+                send_lan_key, self._ip, KEY_POWER)
         await asyncio.sleep(5)
         if await self._tv_on():
             await self.hass.async_add_executor_job(
@@ -85,12 +90,12 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
     async def async_volume_up(self):
         if self._ip:
             await self.hass.async_add_executor_job(
-                send_lan_key, self._ip, KEY_VOL_UP)
+                send_tcp_key, self._ip, "volume_up")
 
     async def async_volume_down(self):
         if self._ip:
             await self.hass.async_add_executor_job(
-                send_lan_key, self._ip, KEY_VOL_DOWN)
+                send_tcp_key, self._ip, "volume_down")
 
     async def async_mute_volume(self, mute):
         if self._ip:

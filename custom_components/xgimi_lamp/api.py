@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import socket
+import struct
 import time
 import uuid
 
@@ -176,3 +177,32 @@ def send_voice_command(ip: str, text: str):
          "msgid": "2"}, ensure_ascii=False).encode()
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.sendto(payload, (ip, 16750))
+
+
+# TCP 13145 key codes: (action, code) in TcpKeyCommand commonCmd
+TCP_KEYS = {
+    "volume_up": ("3", "9"),
+    "volume_down": ("3", "10"),
+    "power_off": ("3", "11"),
+    "power_off_now": ("3", "13"),
+    "back": ("3", "6"),
+    "menu": ("3", "7"),
+    "home": ("1", "8"),
+}
+
+def send_tcp_key(ip: str, name: str):
+    """Projector key via TCP 13145 (silent, works while projector is on)."""
+    action, code = TCP_KEYS[name]
+    payload = json.dumps(
+        {"action": 50036,
+         "commonCmd": {"action": action, "code": code, "type": "inst"}}
+    ).encode()
+    frame = struct.pack(">i", -20406) + struct.pack(">i", len(payload)) + payload
+    # header int32 BE 0xFFFFE04A == -20406 signed
+    with socket.create_connection((ip, 13145), timeout=5) as sock:
+        sock.sendall(frame)
+        sock.settimeout(2)
+        try:
+            sock.recv(4096)
+        except OSError:
+            pass

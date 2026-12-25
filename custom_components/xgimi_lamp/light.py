@@ -72,8 +72,21 @@ class XgimiLamp(CoordinatorEntity, LightEntity):
     def effect(self):
         return MODES.get(self._data.get("mode"))
 
+    def _optimistic(self, **changes):
+        data = dict(self.coordinator.data or {})
+        data.update(changes)
+        self.coordinator.async_set_updated_data(data)
+
     async def async_turn_on(self, **kwargs):
         client, sn = self.coordinator.client, self.coordinator.sn
+        changes = {"openStatus": 1}
+        if ATTR_BRIGHTNESS in kwargs:
+            changes["brightness"] = max(1, round(kwargs[ATTR_BRIGHTNESS] / 255 * 100))
+        if ATTR_COLOR_TEMP_KELVIN in kwargs:
+            changes["colorTemperature"] = _kelvin_to_value(kwargs[ATTR_COLOR_TEMP_KELVIN])
+        if ATTR_EFFECT in kwargs and kwargs[ATTR_EFFECT] in MODE_BY_NAME:
+            changes["mode"] = MODE_BY_NAME[kwargs[ATTR_EFFECT]]
+        self._optimistic(**changes)
         if ATTR_EFFECT in kwargs and kwargs[ATTR_EFFECT] in MODE_BY_NAME:
             await client.set_lamp_mode(sn, MODE_BY_NAME[kwargs[ATTR_EFFECT]])
         if not self.is_on:
@@ -87,5 +100,6 @@ class XgimiLamp(CoordinatorEntity, LightEntity):
         await self.coordinator.async_request_refresh()
 
     async def async_turn_off(self, **kwargs):
+        self._optimistic(openStatus=0)
         await self.coordinator.client.set_lamp_onoff(self.coordinator.sn, False)
         await self.coordinator.async_request_refresh()
