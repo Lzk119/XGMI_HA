@@ -59,11 +59,19 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
     async def async_turn_on(self):
         if not self._ip:
             return
-        if self._mac:
-            await self.hass.async_add_executor_job(send_wol, self._ip, self._mac)
-        await self.hass.async_add_executor_job(send_lan_key, self._ip, KEY_POWER)
-        await asyncio.sleep(8)
-        if not await self._tv_on():
+        # TCP power key wakes the projector silently, takes ~30s
+        try:
+            await self.hass.async_add_executor_job(
+                send_tcp_key, self._ip, "power_on")
+        except OSError:
+            if self._mac:
+                await self.hass.async_add_executor_job(
+                    send_wol, self._ip, self._mac)
+        for _ in range(8):
+            await asyncio.sleep(5)
+            if await self._tv_on():
+                return
+        if True:
             # last resort: voice command channel (device replies out loud)
             await self.hass.async_add_executor_job(
                 send_voice_command, self._ip, "打开投影仪")

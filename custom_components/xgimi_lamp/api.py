@@ -184,6 +184,7 @@ TCP_KEYS = {
     "volume_up": ("3", "9"),
     "volume_down": ("3", "10"),
     "power_off": ("3", "11"),
+    "power_on": ("3", "11"),
     "power_off_now": ("3", "13"),
     "back": ("3", "6"),
     "menu": ("3", "7"),
