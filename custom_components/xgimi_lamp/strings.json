@@ -34,5 +34,17 @@
       "reauth_successful": "Re-login successful",
       "already_configured": "This lamp is already configured"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Voice fallback: use voice commands if silent control fails (device replies out loud)",
+        "data": {
+          "voice_fallback": "Enable voice fallback",
+          "voice_fallback_delay": "Fallback delay (seconds)"
+        }
+      }
+    }
   }
 }

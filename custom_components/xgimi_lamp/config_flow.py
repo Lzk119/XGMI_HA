@@ -8,11 +8,15 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import XgimiApiError, XgimiClient
 from .const import (CONF_ACCESS_TOKEN, CONF_IP, CONF_MAC, CONF_MOBILE,
                     CONF_OPEN_ID, CONF_REFRESH_TOKEN, CONF_SN, CONF_TOKEN,
-                    DOMAIN)
+                    CONF_VOICE_DELAY, CONF_VOICE_FALLBACK, DOMAIN)
 
 
 class XgimiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    @staticmethod
+    def async_get_options_flow(config_entry):
+        return XgimiOptionsFlow(config_entry)
 
     def __init__(self):
         self._mobile = None
@@ -104,4 +108,25 @@ class XgimiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="reauth_code",
             data_schema=vol.Schema({vol.Required("code"): str}),
             errors=errors,
+        )
+
+
+
+class XgimiOptionsFlow(config_entries.OptionsFlow):
+    def __init__(self, config_entry):
+        self._entry = config_entry
+
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            return self.async_create_entry(title="", data=user_input)
+        options = self._entry.options
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema({
+                vol.Required(CONF_VOICE_FALLBACK,
+                             default=options.get(CONF_VOICE_FALLBACK, True)): bool,
+                vol.Required(CONF_VOICE_DELAY,
+                             default=options.get(CONF_VOICE_DELAY, 40)):
+                    vol.All(vol.Coerce(int), vol.Range(min=5, max=300)),
+            }),
         )

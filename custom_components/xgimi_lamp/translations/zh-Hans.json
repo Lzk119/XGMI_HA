@@ -34,5 +34,17 @@
       "reauth_successful": "重新登录成功",
       "already_configured": "这台神灯已配置"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "选项",
+        "description": "语音兜底：静默方式失败后用语音指令开关机（设备会语音回复）",
+        "data": {
+          "voice_fallback": "启用语音兜底",
+          "voice_fallback_delay": "兜底等待时间（秒）"
+        }
+      }
+    }
   }
 }

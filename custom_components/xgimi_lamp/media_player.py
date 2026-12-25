@@ -10,7 +10,7 @@ from homeassistant.components.media_player import (MediaPlayerEntity,
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import send_lan_key, send_tcp_key, send_voice_command, send_wol
-from .const import CONF_IP, CONF_MAC, DOMAIN
+from .const import CONF_IP, CONF_MAC, CONF_VOICE_DELAY, CONF_VOICE_FALLBACK, DOMAIN
 
 KEY_POWER = 116
 KEY_VOL_UP = 115
@@ -35,6 +35,8 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
     def __init__(self, coordinator, entry):
         super().__init__(coordinator)
         self._ip = entry.data.get(CONF_IP, "")
+        self._voice_fallback = entry.options.get(CONF_VOICE_FALLBACK, True)
+        self._voice_delay = entry.options.get(CONF_VOICE_DELAY, 40)
         self._mac = entry.data.get(CONF_MAC, "")
         self._attr_unique_id = f"{entry.data['sn']}_projector"
         self._attr_device_info = {
@@ -67,11 +69,13 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
             if self._mac:
                 await self.hass.async_add_executor_job(
                     send_wol, self._ip, self._mac)
-        for _ in range(8):
+        waited = 0
+        while waited < self._voice_delay:
             await asyncio.sleep(5)
+            waited += 5
             if await self._tv_on():
                 return
-        if True:
+        if self._voice_fallback:
             # last resort: voice command channel (device replies out loud)
             await self.hass.async_add_executor_job(
                 send_voice_command, self._ip, "打开投影仪")
@@ -88,7 +92,7 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
             await self.hass.async_add_executor_job(
                 send_lan_key, self._ip, KEY_POWER)
         await asyncio.sleep(5)
-        if await self._tv_on():
+        if self._voice_fallback and await self._tv_on():
             await self.hass.async_add_executor_job(
                 send_voice_command, self._ip, "关闭投影仪")
             await asyncio.sleep(5)

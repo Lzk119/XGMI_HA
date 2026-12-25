@@ -24,3 +24,6 @@ CT_MIN_VALUE = 1
 CT_MAX_VALUE = 10
 CT_MIN_KELVIN = 2800
 CT_MAX_KELVIN = 6000
+
+CONF_VOICE_FALLBACK = "voice_fallback"
+CONF_VOICE_DELAY = "voice_fallback_delay"
