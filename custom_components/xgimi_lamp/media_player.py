@@ -30,7 +30,6 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
         MediaPlayerEntityFeature.TURN_ON
         | MediaPlayerEntityFeature.TURN_OFF
         | MediaPlayerEntityFeature.VOLUME_STEP
-        | MediaPlayerEntityFeature.VOLUME_MUTE
     )
 
     def __init__(self, coordinator, entry):
@@ -97,7 +96,3 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
             await self.hass.async_add_executor_job(
                 send_tcp_key, self._ip, "volume_down")
 
-    async def async_mute_volume(self, mute):
-        if self._ip:
-            await self.hass.async_add_executor_job(
-                send_lan_key, self._ip, KEY_MUTE)
