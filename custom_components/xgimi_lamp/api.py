@@ -197,8 +197,8 @@ def send_tcp_key(ip: str, name: str):
         {"action": 50036,
          "commonCmd": {"action": action, "code": code, "type": "inst"}}
     ).encode()
-    frame = struct.pack(">i", -20406) + struct.pack(">i", len(payload)) + payload
-    # header int32 BE 0xFFFFE04A == -20406 signed
+    frame = struct.pack(">I", 0xFFFFE04A) + struct.pack(">i", len(payload)) + payload
+    # header: int32 BE magic 0xFFFFE04A + int32 BE length
     with socket.create_connection((ip, 13145), timeout=5) as sock:
         sock.sendall(frame)
         sock.settimeout(2)
