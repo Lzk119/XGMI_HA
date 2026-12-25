@@ -165,3 +165,14 @@ def send_wol(ip: str, mac: str):
             sock.sendto(packet, (bcast, 9))
             sock.sendto(packet, ("255.255.255.255", 9))
             sock.sendto(packet, (ip, 9))
+
+
+def send_voice_command(ip: str, text: str):
+    """UDP voice-command channel (device speaks a reply; last resort only)."""
+    payload = json.dumps(
+        {"action": 20000,
+         "controlCmd": {"data": text, "delayTime": 0, "mode": 5,
+                        "time": 0, "type": 0},
+         "msgid": "2"}, ensure_ascii=False).encode()
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.sendto(payload, (ip, 16750))

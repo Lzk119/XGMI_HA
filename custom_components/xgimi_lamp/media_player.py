@@ -1,12 +1,15 @@
-"""Projector entity: state from cloud tvStatus, control via LAN keys / WoL."""
+"""Projector entity: state from cloud tvStatus.
+Control priority: WoL -> LAN key -> voice command (last resort, device speaks)."""
 from __future__ import annotations
+
+import asyncio
 
 from homeassistant.components.media_player import (MediaPlayerEntity,
                                                    MediaPlayerEntityFeature,
                                                    MediaPlayerState)
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .api import send_lan_key, send_wol
+from .api import send_lan_key, send_voice_command, send_wol
 from .const import CONF_IP, CONF_MAC, DOMAIN
 
 KEY_POWER = 116
@@ -50,19 +53,34 @@ class XgimiProjector(CoordinatorEntity, MediaPlayerEntity):
         return (MediaPlayerState.ON if data.get("tvStatus") == 1
                 else MediaPlayerState.OFF)
 
-    async def async_turn_on(self):
-        if self._mac and self._ip:
-            await self.hass.async_add_executor_job(send_wol, self._ip, self._mac)
-        if self._ip:
-            await self.hass.async_add_executor_job(
-                send_lan_key, self._ip, KEY_POWER)
+    async def _tv_on(self) -> bool:
         await self.coordinator.async_request_refresh()
+        return (self.coordinator.data or {}).get("tvStatus") == 1
+
+    async def async_turn_on(self):
+        if not self._ip:
+            return
+        if self._mac:
+            await self.hass.async_add_executor_job(send_wol, self._ip, self._mac)
+        await self.hass.async_add_executor_job(send_lan_key, self._ip, KEY_POWER)
+        await asyncio.sleep(8)
+        if not await self._tv_on():
+            # last resort: voice command channel (device replies out loud)
+            await self.hass.async_add_executor_job(
+                send_voice_command, self._ip, "打开投影仪")
+            await asyncio.sleep(5)
+            await self.coordinator.async_request_refresh()
 
     async def async_turn_off(self):
-        if self._ip:
+        if not self._ip:
+            return
+        await self.hass.async_add_executor_job(send_lan_key, self._ip, KEY_POWER)
+        await asyncio.sleep(5)
+        if await self._tv_on():
             await self.hass.async_add_executor_job(
-                send_lan_key, self._ip, KEY_POWER)
-        await self.coordinator.async_request_refresh()
+                send_voice_command, self._ip, "关闭投影仪")
+            await asyncio.sleep(5)
+            await self.coordinator.async_request_refresh()
 
     async def async_volume_up(self):
         if self._ip:
