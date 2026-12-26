@@ -3,19 +3,19 @@
     "step": {
       "user": {
         "title": "XGIMI Magic Lamp",
-        "description": "Enter your XGIMI account mobile number to receive an SMS code",
+        "description": "Lamp control uses the XGIMI cloud and needs account login. Enter your mobile number to receive an SMS code.\n⚠️ XGIMI accounts are single-session and kick each other; use a sub-account with the device shared to it.",
         "data": {
           "mobile": "Mobile number"
         }
       },
       "code": {
         "title": "SMS verification",
-        "description": "Enter the SMS code and lamp info (SN is in the XGIMI app device info)",
+        "description": "Required fields:\n• SMS code + serial number SN → lamp control (on/off, brightness, color temp, mode) and lamp/projector state\n• LAN IP → projector power and volume (silent, local)\n• MAC → optional, Wake-on-LAN fallback",
         "data": {
-          "code": "SMS code",
-          "sn": "Lamp serial number (SN)",
-          "ip": "Lamp LAN IP (optional, for projector control)",
-          "mac": "Lamp MAC (optional, for Wake-on-LAN)"
+          "code": "SMS code (required, lamp)",
+          "sn": "Serial number SN (required, lamp & state)",
+          "ip": "LAN IP (required, projector)",
+          "mac": "MAC (optional)"
         }
       },
       "reauth_code": {

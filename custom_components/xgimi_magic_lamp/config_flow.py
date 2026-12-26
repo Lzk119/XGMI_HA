@@ -68,7 +68,7 @@ class XgimiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             data_schema=vol.Schema({
                 vol.Required("code"): str,
                 vol.Required(CONF_SN): str,
-                vol.Optional(CONF_IP, default=""): str,
+                vol.Required(CONF_IP): str,
                 vol.Optional(CONF_MAC, default=""): str,
             }),
             errors=errors,
