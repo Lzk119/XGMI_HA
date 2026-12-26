@@ -12,8 +12,8 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import XgimiApiError, XgimiAuthError, XgimiClient
-from .const import (CONF_ACCESS_TOKEN, CONF_OPEN_ID, CONF_REFRESH_TOKEN,
-                    CONF_SN, CONF_TOKEN, DOMAIN)
+from .const import (CONF_ACCESS_TOKEN, CONF_OPEN_ID, CONF_POLL_INTERVAL,
+                    CONF_REFRESH_TOKEN, CONF_SN, CONF_TOKEN, DOMAIN)
 
 _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.LIGHT, Platform.MEDIA_PLAYER]
@@ -22,7 +22,7 @@ PLATFORMS = [Platform.LIGHT, Platform.MEDIA_PLAYER]
 class XgimiCoordinator(DataUpdateCoordinator):
     def __init__(self, hass, entry, client: XgimiClient):
         super().__init__(hass, _LOGGER, name=DOMAIN,
-                         update_interval=timedelta(seconds=30))
+                         update_interval=timedelta(seconds=entry.options.get(CONF_POLL_INTERVAL, 30)))
         self.entry = entry
         self.client = client
         self.sn = entry.data[CONF_SN]
@@ -37,7 +37,8 @@ class XgimiCoordinator(DataUpdateCoordinator):
             raise UpdateFailed(str(err)) from err
         # keepalive roughly every 6 hours to keep the session warm
         self._poll_count += 1
-        if self._poll_count % 720 == 0:
+        interval = self.entry.options.get(CONF_POLL_INTERVAL, 30)
+        if self._poll_count % max(1, 21600 // interval) == 0:
             try:
                 await self.client.keepalive()
             except Exception:

@@ -42,7 +42,8 @@
         "description": "语音兜底：静默方式失败后用语音指令开关机（设备会语音回复）",
         "data": {
           "voice_fallback": "启用语音兜底",
-          "voice_fallback_delay": "兜底等待时间（秒）"
+          "voice_fallback_delay": "兜底等待时间（秒）",
+          "poll_interval": "状态轮询间隔（秒，太小可能被云端限流）"
         }
       }
     }

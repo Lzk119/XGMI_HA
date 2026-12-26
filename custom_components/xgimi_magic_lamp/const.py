@@ -27,3 +27,4 @@ CT_MAX_KELVIN = 6000
 
 CONF_VOICE_FALLBACK = "voice_fallback"
 CONF_VOICE_DELAY = "voice_fallback_delay"
+CONF_POLL_INTERVAL = "poll_interval"

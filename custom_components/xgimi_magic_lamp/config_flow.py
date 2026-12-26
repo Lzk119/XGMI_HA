@@ -7,7 +7,8 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import XgimiApiError, XgimiClient
 from .const import (CONF_ACCESS_TOKEN, CONF_IP, CONF_MAC, CONF_MOBILE,
-                    CONF_OPEN_ID, CONF_REFRESH_TOKEN, CONF_SN, CONF_TOKEN,
+                    CONF_OPEN_ID, CONF_POLL_INTERVAL, CONF_REFRESH_TOKEN, CONF_SN,
+                    CONF_TOKEN,
                     CONF_VOICE_DELAY, CONF_VOICE_FALLBACK, DOMAIN)
 
 
@@ -125,6 +126,9 @@ class XgimiOptionsFlow(config_entries.OptionsFlow):
             data_schema=vol.Schema({
                 vol.Required(CONF_VOICE_FALLBACK,
                              default=options.get(CONF_VOICE_FALLBACK, False)): bool,
+                vol.Required(CONF_POLL_INTERVAL,
+                             default=options.get(CONF_POLL_INTERVAL, 30)):
+                    vol.All(vol.Coerce(int), vol.Range(min=1, max=3600)),
                 vol.Required(CONF_VOICE_DELAY,
                              default=options.get(CONF_VOICE_DELAY, 40)):
                     vol.All(vol.Coerce(int), vol.Range(min=5, max=300)),

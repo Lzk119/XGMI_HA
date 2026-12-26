@@ -42,7 +42,8 @@
         "description": "Voice fallback: use voice commands if silent control fails (device replies out loud)",
         "data": {
           "voice_fallback": "Enable voice fallback",
-          "voice_fallback_delay": "Fallback delay (seconds)"
+          "voice_fallback_delay": "Fallback delay (seconds)",
+          "poll_interval": "Poll interval (seconds; too small may hit cloud rate limits)"
         }
       }
     }
